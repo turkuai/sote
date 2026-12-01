@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Outlet, useLocation, useNavigate, useOutletContext } from 'react-router-dom';
 import './Admin.css';
 
+import { useSideBarCollapsed } from '@/hooks/useSidebarCollapsed';
 import { useTranslation } from 'react-i18next';
 import { useUserManagement } from '../hooks/useUserManagement';
 import { TabConfig } from '../utils/tabConfig';
@@ -18,21 +19,16 @@ export default function HomePage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const urlTab = useLocation().pathname.split('/')[2];
-
   const [userQuery, setUserQuery] = useState('');
   const [groupQuery, setGroupQuery] = useState('');
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(() =>
-    typeof window !== 'undefined' 
-    ? localStorage.getItem('sidebar_collapsed') === 'true' 
-    : false,
-  );
+  const { sidebarCollapsed, toggleCollapsed } = useSideBarCollapsed(); //sidebar functionalities
 
-  const { handlers: { handleDeleteUser } } = useUserManagement();
+  const {
+    handlers: { handleDeleteUser },
+  } = useUserManagement();
 
   // Default tab based on role
-  const defaultTab = currentUser?.role_type === 'admin' || currentUser?.role_type === 'manager' 
-    ? 'users' 
-    : 'settings';
+  const defaultTab = currentUser?.role_type === 'admin' || currentUser?.role_type === 'manager' ? 'users' : 'settings';
 
   // URL controls active tab
   const activeTab = urlTab || defaultTab;
@@ -44,9 +40,9 @@ export default function HomePage() {
   const tabs = TabConfig.getTabs(currentUser, isMobile);
 
   return (
-    <div>
+    <>
       {/* Desktop: Sidebar + Content */}
-      <div className="admin-body hide-on-mobile">
+      <main className="admin-body hide-on-mobile">
         <HomeTabs
           tabs={tabs}
           activeTab={activeTab}
@@ -54,13 +50,7 @@ export default function HomePage() {
           getTabLabel={(tab) => TabConfig.getTabLabel(tab, t)}
           renderTabIcon={TabConfig.renderTabIcon}
           collapsed={sidebarCollapsed}
-          onToggleCollapse={() =>
-            setSidebarCollapsed((c) => {
-              const next = !c;
-              localStorage.setItem('sidebar_collapsed', String(next));
-              return next;
-            })
-          }
+          onToggleCollapse={toggleCollapsed}
         />
 
         <div className="admin-content-area">
@@ -68,10 +58,19 @@ export default function HomePage() {
             <Outlet context={{ currentUser, handleLogout, isMobile, userQuery, setUserQuery, handleDeleteUser, groupQuery, setGroupQuery }} />
           </div>
         </div>
-      </div>
+      </main>
 
       {/* Mobile Bottom Tab Bar */}
-      {isMobile && <MobileNav tabs={tabs} activeTab={activeTab} onTabClick={handleTabClick} currentUser={currentUser} />}
-    </div>
+      {isMobile && (
+        <main className="admin-body">
+          <MobileNav tabs={tabs} activeTab={activeTab} onTabClick={handleTabClick} />
+          <div className="admin-content-area">
+            <div className="admin-content-card">
+              <Outlet context={{ currentUser, handleLogout, isMobile, userQuery, setUserQuery, handleDeleteUser, groupQuery, setGroupQuery }} />
+            </div>
+          </div>
+        </main>
+      )}
+    </>
   );
 }
