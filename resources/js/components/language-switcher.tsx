@@ -10,6 +10,7 @@ const languageNames = {
   fi: 'Suomi',
   sv: 'Svenska',
   en: 'English',
+  et: 'Eesti',
 } as const;
 
 type SupportedLanguage = keyof typeof languageNames;

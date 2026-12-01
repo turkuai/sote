@@ -4,6 +4,7 @@ const enCommon = {
     english: 'English',
     finnish: 'Finnish',
     swedish: 'Swedish',
+    estonia: 'Estonian',
     loading: 'Loading...',
     navigation: 'Navigation',
     close: 'Close',
@@ -235,6 +236,7 @@ const enCommon = {
   },
 
   patients: {
+    managementTitle: 'Patient management',
     panel: {
       groups: 'Groups',
       addToGroup: 'Add to group',
@@ -308,10 +310,36 @@ const enCommon = {
   },
 
   caretree: {
+    add_problem: 'Add Care Problems',
+    add_item: 'Add: {{item}}',
+    select_category: 'Select Category',
+    enter_description: 'Enter a Description',
+    review_and_save: 'Review & Save',
+    selected_category: 'Selected category',
+    problem_description: 'Problem description',
+    description: 'Description',
     care_need: 'Care Need',
     goal: 'Care Goal',
     activity: 'Planned Activities',
     review: 'Care Review',
+  },
+  patientInfo: {
+  loading: 'Loading patient information...',
+  socialId: 'Social ID',
+  arrivalDate: 'Arrival date',
+  address: 'Address',
+  phone: 'Phone',
+  remarks: 'Remarks',
+  job: 'Job',
+  notProvided: 'Not provided',
+  noRemarks: 'No remarks',
+  na: 'No information given',
+  errors: {
+    idMissing: 'Patient ID is missing.',
+    notFound: 'Patient not found.',
+    loadFailed: 'Could not load patient information.',
+    generic: 'Something went wrong.',
+  },
   },
 };
 

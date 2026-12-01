@@ -11,6 +11,7 @@ import { useParams } from 'react-router-dom';
  * Route: /patients/:patientId (see resources/js/app.tsx).
  * The patient id can be read with useParams: const { patientId } = useParams();
  */
+
 export default function PatientReportPage() {
   const { patientId } = useParams();
   const [result, setResult] = useState<{ patientId: string; data: CareProblem[] } | { patientId: string; error: string } | null>(null);
