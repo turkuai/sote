@@ -1,0 +1,64 @@
+name: Build and Deploy Laravel via SFTP
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Check out main repository and all submodules
+      - name: Get latest code
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          # token: ${{ secrets.GH_PAT }} # Uncomment if any submodule is in a private repo
+
+      # 2. Set up PHP 8.4 & install production Composer dependencies
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+
+      - name: Install Composer dependencies
+        run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+
+      # 3. Set up Node 26 & build frontend assets
+      - name: Setup Node.js 26
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: 'npm'
+
+      - name: Build frontend assets
+        run: |
+          npm ci
+          npm run build
+
+      # 4. Clean up dev files and all .git metadata (including inside submodules)
+      - name: Remove development files
+        run: |
+          rm -rf node_modules .github tests
+          find . -name ".git" -exec rm -rf {} +
+
+      # 5. Deploy over SFTP using native Ubuntu lftp (no third-party SFTP actions)
+      - name: Deploy via native SFTP (lftp)
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get update && sudo apt-get install -y lftp
+          lftp -u "$SFTP_USERNAME","$SFTP_PASSWORD" -p "$SFTP_PORT" sftp://"$SFTP_HOST" <<EOF
+          set sftp:auto-confirm yes
+          set ssl:verify-certificate no
+          mirror --reverse --verbose --parallel=4 ./ /var/www/yourdomain.com
+          quit
+          EOF
+
+      # 6. Trigger php artisan optimize on the live server via webhook
+      - name: Optimize Laravel via Webhook
+        run: curl --fail "https://yourdomain.com{{ secrets.DEPLOY_SECRET }}"
