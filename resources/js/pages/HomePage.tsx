@@ -42,35 +42,26 @@ export default function HomePage() {
   return (
     <>
       {/* Desktop: Sidebar + Content */}
-      <main className="admin-body hide-on-mobile">
-        <HomeTabs
-          tabs={tabs}
-          activeTab={activeTab}
-          onTabClick={handleTabClick}
-          getTabLabel={(tab) => TabConfig.getTabLabel(tab, t)}
-          renderTabIcon={TabConfig.renderTabIcon}
-          collapsed={sidebarCollapsed}
-          onToggleCollapse={toggleCollapsed}
-        />
-
+      <main className="admin-body">
+        {isMobile ? (
+          <MobileNav tabs={tabs} activeTab={activeTab} onTabClick={handleTabClick} />
+        ) : (
+          <HomeTabs
+            tabs={tabs}
+            activeTab={activeTab}
+            onTabClick={handleTabClick}
+            getTabLabel={(tab) => TabConfig.getTabLabel(tab, t)}
+            renderTabIcon={TabConfig.renderTabIcon}
+            collapsed={sidebarCollapsed}
+            onToggleCollapse={toggleCollapsed}
+          />
+        )}
         <div className="admin-content-area">
           <div className="admin-content-card">
             <Outlet context={{ currentUser, handleLogout, isMobile, userQuery, setUserQuery, handleDeleteUser, groupQuery, setGroupQuery }} />
           </div>
         </div>
       </main>
-
-      {/* Mobile Bottom Tab Bar */}
-      {isMobile && (
-        <main className="admin-body">
-          <MobileNav tabs={tabs} activeTab={activeTab} onTabClick={handleTabClick} />
-          <div className="admin-content-area">
-            <div className="admin-content-card">
-              <Outlet context={{ currentUser, handleLogout, isMobile, userQuery, setUserQuery, handleDeleteUser, groupQuery, setGroupQuery }} />
-            </div>
-          </div>
-        </main>
-      )}
     </>
   );
 }
