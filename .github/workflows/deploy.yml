@@ -67,7 +67,7 @@ jobs:
           set cmd:fail-exit yes
           set net:max-retries 2
           set net:timeout 30
-          mirror --reverse --delete --verbose --parallel=4 \
+          mirror --reverse --delete --verbose --no-perms --parallel=4 \
             --exclude-glob .env* \
             --exclude ^storage/ \
             --exclude ^bootstrap/cache/ \
