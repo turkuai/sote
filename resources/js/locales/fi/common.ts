@@ -4,6 +4,7 @@ const fiCommon = {
     finnish: 'Suomi',
     swedish: 'Ruotsi',
     english: 'Englanti',
+    estonia: 'Viro',
     loading: 'Ladataan...',
     navigation: 'Navigointi',
     close: 'Sulje',
@@ -234,6 +235,7 @@ const fiCommon = {
     },
   },
   patients: {
+    managementTitle: 'Potilaiden Hallinta',
     panel: {
       groups: 'Ryhmät',
       addToGroup: 'Lisää ryhmään',
@@ -305,10 +307,36 @@ const fiCommon = {
     },
   },
   caretree: {
+    add_problem: 'Lisää hoidon tarpeita',
+    add_item: 'Lisää: {{item}}',
+    select_category: 'Valitse luokka',
+    enter_description: 'Kirjoita kuvaus',
+    review_and_save: 'Tarkista ja tallenna',
+    selected_category: 'Valittu luokka',
+    problem_description: 'Hoidon tarpeen kuvaus',
+    description: 'Kuvaus',
     care_need: 'Hoidontarve',
     goal: 'Hoidon tavoite',
     activity: 'Suunnitellut toiminnot',
     review: 'Hoidon arviointi',
+  },
+    patientInfo: {
+  loading: 'Ladataan potilaan tietoja',
+  socialId: 'Henkilötunnus',
+  arrivalDate: 'Saapumispäivä',
+  address: 'Osoite',
+  phone: 'Puh',
+  remarks: 'Huomautuksia',
+  job: 'Työ',
+  notProvided: 'Ei annettu',
+  noRemarks: 'Ei huomautuksia',
+  na: 'Ei tietoa annettu',
+  errors: {
+    idMissing: 'potilas ID puuttuu.',
+    notFound: 'Potilasta ei löydy.',
+    loadFailed: 'Ei voitu ladata potilaan tietoja.',
+    generic: 'Jotain meni vikaan.',
+  },
   },
 };
 
