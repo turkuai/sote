@@ -13,41 +13,47 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      # 1. Check out main repository and all submodules
+      # Check out main repository and all submodules
       - name: Get latest code
         uses: actions/checkout@v4
         with:
           submodules: recursive
 
-      # 2. Set up PHP 8.4 & install production Composer dependencies
+      # Use latest submodule commit
+      - name: Update submodules
+        run: git submodule update --init --recursive --remote
+
+      # Set up PHP 8.4
       - name: Setup PHP 8.4
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
 
+      # Install production Composer dependencies
       - name: Install Composer dependencies
         run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
 
-      # 3. Set up Node
+      # Set up Node
       - name: Setup Node.js 24
         uses: actions/setup-node@v4
         with:
           node-version: '24'
           cache: 'npm'
 
-      # 4. Build frontend assets
+      # Build frontend assets
       - name: Build frontend assets
         run: |
           npm ci
           npm run build
 
-      # 5. Clean up dev files and all .git metadata (including inside submodules)
+      # Clean up dev files and all .git metadata (including inside submodules)
       - name: Remove development files
         run: |
-          rm -rf node_modules .github tests
-          find . -depth -name ".git" -exec rm -rf {} +
+          rm -rf .github .vscode grid/.vscode tests
+          find . -type d -name "node_modules" -prune -exec rm -rf {} +
+          find . -name ".git" -prune -exec rm -rf {} +
 
-      # 6. Deploy over SFTP using native Ubuntu lftp (no third-party SFTP actions)
+      # Deploy over SFTP using native Ubuntu lftp
       - name: Deploy via native SFTP (lftp)
         env:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
@@ -62,7 +68,6 @@ jobs:
           set net:max-retries 2
           set net:timeout 30
           mirror --reverse --delete --verbose --parallel=4 \
-            --exclude-glob .env \
             --exclude-glob .env* \
             --exclude ^storage/ \
             --exclude ^bootstrap/cache/ \
