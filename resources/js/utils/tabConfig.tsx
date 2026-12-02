@@ -1,4 +1,4 @@
-import { Clock, Folder, Stethoscope, UserRound, Users } from 'lucide-react';
+import { Clock, Folder, Info, Stethoscope, UserRound, Users } from 'lucide-react';
 import React from 'react';
 
 // Tab icon map - maps tab names to their corresponding icon components
@@ -8,6 +8,8 @@ const TAB_ICON_MAP = {
   'waiting-list': Clock,
   settings: UserRound,
   patients: Stethoscope,
+  info: Info,
+  'care-tree': Stethoscope,
 };
 
 // Tab label map - base labels for tabs

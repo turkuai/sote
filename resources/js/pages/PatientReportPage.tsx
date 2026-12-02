@@ -2,7 +2,7 @@
 
 import { loadPatientCare } from '@/api/care';
 import CareTreeList from '@/components/care/CareTreeList';
-import type { CareProblem } from '@/types/caretree';
+import { CareProblem } from '@/types/caretree';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
