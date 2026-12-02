@@ -3,7 +3,9 @@
   "type": "module",
   "scripts": {
     "init": "bash init.sh",
-    "build": "vite build",
+    "build": "npm run build:grid && npm run build:sote",
+    "build:grid": "npm --prefix ./grid run build",
+    "build:sote": "vite build",
     "build:ssr": "vite build && vite build --ssr",
     "dev": "vite",
     "format": "prettier --write resources/",
