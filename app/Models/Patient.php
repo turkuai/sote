@@ -14,6 +14,9 @@ class Patient extends Model {
     'first_name',
     'last_name',
     'social_id',
+    'phone',
+    'address',
+    'job',
     'arrival_date',
     'remarks',
   ];
