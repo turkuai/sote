@@ -40,6 +40,7 @@ function CareTreeList({ patientId, careDataList }: CareTreeListProps) {
   // checks if admin for the additembutton
   const { currentUser } = useAuth();
   const isAdmin = currentUser?.role_type === 'admin';
+  const isManager = currentUser?.role_type === 'manager';
 
   //variables related to the dialog
   const [isCareProblemDialogOpen, setIsCareProblemDialogOpen] = useState(false);
@@ -89,7 +90,7 @@ function CareTreeList({ patientId, careDataList }: CareTreeListProps) {
 
   return (
     <>
-      {isAdmin && (
+      {(isAdmin || isManager) && (
         <div className="flex justify-end">
           <AddItemButton label="open-care-dialog" onClick={openCareProblemDialog} />
         </div>
