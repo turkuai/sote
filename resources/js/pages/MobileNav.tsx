@@ -1,4 +1,4 @@
-import { Settings, Stethoscope, Users } from 'lucide-react';
+import { Clock, Folder, Info, Settings, Stethoscope, Users } from 'lucide-react';
 import './Admin.css';
 
 /**
@@ -8,11 +8,15 @@ import './Admin.css';
  * @param {Function} onTabClick
  * @param {Object} currentUser
  */
-const MobileNav = ({ tabs, activeTab, onTabClick, currentUser }) => {
+const MobileNav = ({ tabs, activeTab, onTabClick }) => {
   const tabIconMap = {
     users: Users,
     patients: Stethoscope,
+    groups: Folder,
+    'waiting-list': Clock,
     settings: Settings,
+    info: Info,
+    'care-tree': Stethoscope,
   };
 
   const renderTabIcon = (tab) => {

@@ -1,0 +1,77 @@
+name: Build and Deploy Laravel via SFTP
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: production-deployment
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # Check out main repository and all submodules
+      - name: Get latest code
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      # Use latest submodule commit
+      - name: Update submodules
+        run: git submodule update --init --recursive --remote
+
+      # Set up PHP 8.4
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+
+      # Install production Composer dependencies
+      - name: Install Composer dependencies
+        run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+
+      # Set up Node
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      # Build frontend assets
+      - name: Build frontend assets
+        run: |
+          npm ci
+          npm run build
+
+      # Clean up dev files and all .git metadata (including inside submodules)
+      - name: Remove development files
+        run: |
+          rm -rf .github .vscode grid/.vscode tests
+          find . -type d -name "node_modules" -prune -exec rm -rf {} +
+          find . -name ".git" -prune -exec rm -rf {} +
+
+      # Deploy over SFTP using native Ubuntu lftp
+      - name: Deploy via native SFTP (lftp)
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get update && sudo apt-get install -y lftp
+          lftp -u "$SFTP_USERNAME","$SFTP_PASSWORD" -p "$SFTP_PORT" sftp://"$SFTP_HOST" <<EOF
+          set sftp:auto-confirm yes
+          set cmd:fail-exit yes
+          set net:max-retries 2
+          set net:timeout 30
+          mirror --reverse --delete --verbose --no-perms --parallel=4 \
+            --exclude-glob .env* \
+            --exclude ^storage/ \
+            --exclude ^bootstrap/cache/ \
+            --exclude ^public/storage \
+            ./ /sote.taikukkula.fi
+          quit
+          EOF
