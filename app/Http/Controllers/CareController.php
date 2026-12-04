@@ -81,7 +81,7 @@ class CareController extends Controller {
 
       $query->with(['author:id,first_name,last_name']);
 
-      $problems = $query->get();
+      $problems = $query->orderByDesc('created_at')->orderByDesc('id')->get();
 
       return ApiResponse::success($problems, 'Patient care problems retrieved successfully');
     } catch (Exception $e) {
