@@ -10,6 +10,7 @@ import ServerGridEditDialog from '../../../../grid/src/ServerGridEditDialog';
 import AddItemButton from '../AddItemButton';
 import CareProblemDialogForm from './CareProblemDialogForm';
 import { CareTree } from './CareTree';
+import { useAuth } from '../AuthContext'
 
 //types
 type CareTreeListProps = {
@@ -25,6 +26,7 @@ type Action = {
   data: CareProblem;
 };
 
+
 //functionality for adding a new care problem
 function reducer(state: State, action: Action) {
   return { data: [...state.data, action.data] };
@@ -35,6 +37,10 @@ function CareTreeList({ patientId, careDataList }: CareTreeListProps) {
   const [state, dispatch] = useReducer(reducer, {
     data: careDataList,
   });
+  // checks if admin for the additembutton
+  const { currentUser } = useAuth();
+  const isAdmin = currentUser?.role_type === 'admin';
+  const isManager = currentUser?.role_type === 'manager';
 
   //variables related to the dialog
   const [isCareProblemDialogOpen, setIsCareProblemDialogOpen] = useState(false);
@@ -84,9 +90,11 @@ function CareTreeList({ patientId, careDataList }: CareTreeListProps) {
 
   return (
     <>
-      <div className="flex justify-end">
-        <AddItemButton label="open-care-dialog" onClick={openCareProblemDialog} />
-      </div>
+      {(isAdmin || isManager) && (
+        <div className="flex justify-end">
+          <AddItemButton label="open-care-dialog" onClick={openCareProblemDialog} />
+        </div>
+      )}
       {isLoadingCategories && <p role="status">Loading care categories…</p>}
       {categoryError && <p role="alert">{categoryError}</p>}
 
