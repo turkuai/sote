@@ -4,6 +4,7 @@ const svCommon = {
     swedish: 'Svenska',
     finnish: 'Finska',
     english: 'Engelska',
+    estonia: 'Eesti',
     loading: 'Laddar...',
     navigation: 'Navigering',
     close: 'Stäng',
@@ -220,6 +221,7 @@ const svCommon = {
     },
   },
   patients: {
+    managementTitle: 'Patienthantering',
     panel: {
       groups: 'Grupper',
       addToGroup: 'Lägg till i grupp',
@@ -307,11 +309,37 @@ const svCommon = {
     },
   },
   caretree: {
+    add_problem: 'Lägg till vårdbehov',
+    add_item: 'Lägg till: {{item}}',
+    select_category: 'Välj kategori',
+    enter_description: 'Ange en beskrivning',
+    review_and_save: 'Granska och spara',
+    selected_category: 'Vald kategori',
+    problem_description: 'Beskrivning av vårdbehovet',
+    description: 'Beskrivning',
     care_need: 'Vårdtillstånd',
     goal: 'Vårdplanens mål',
     activity: 'Planerade åtgärder',
     review: 'Vårdbedömning',
   },
+  patientInfo: {
+  loading: 'Laddar patientinformation...',
+  socialId: 'Personbeteckning',
+  arrivalDate: 'Ankomstdatum',
+  address: 'Adress',
+  phone: 'Telefon',
+  remarks: 'Anmärkningar',
+  job: 'Yrke',
+  notProvided: 'Ej angivet',
+  noRemarks: 'Inga anmärkningar',
+  na: 'ingen information lämnad',
+  errors: {
+    idMissing: 'Patient-ID saknas.',
+    notFound: 'Patienten hittades inte.',
+    loadFailed: 'Det gick inte att ladda patientinformationen.',
+    generic: 'Något gick fel.',
+  },
+},
 };
 
 export default svCommon;
