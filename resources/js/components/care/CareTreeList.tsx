@@ -27,7 +27,7 @@ type Action = {
 
 //functionality for adding a new care problem
 function reducer(state: State, action: Action) {
-  return { data: [...state.data, action.data] };
+  return { data: [action.data, ...state.data] };
 }
 
 function CareTreeList({ patientId, careDataList }: CareTreeListProps) {
