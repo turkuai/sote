@@ -47,7 +47,12 @@ export async function loadCareCategories(signal?: AbortSignal): Promise<CareCate
   return flattenCategories(categories as ApiCareCategory[]);
 }
 
-type ApiCareItem = Omit<PatientProblemItem, 'user_name'>;
+type ApiCareItem = Omit<PatientProblemItem, 'user_name'> & {
+  author?: {
+    first_name: string;
+    last_name: string;
+  } | null;
+};
 
 type ApiCareProblem = {
   id: number;
@@ -91,7 +96,7 @@ export async function loadPatientCare(patientId: string, signal?: AbortSignal): 
     creation_at: problem.created_at,
     planItems: problem.items.map((item) => ({
       ...item,
-      user_name: '',
+      user_name: item.author ? `${item.author.first_name} ${item.author.last_name}`.trim() : '',
     })),
   }));
 }
@@ -127,7 +132,10 @@ export async function saveCareProblemItem(problemId: number, description: string
     type,
   });
 
-  return { ...item, user_name: '' };
+  return {
+    ...item,
+    user_name: item.author ? `${item.author.first_name} ${item.author.last_name}`.trim() : '',
+  };
 }
 
 export async function saveCareProblem(patientId: number, categoryId: number, description: string, categoryPath: string[]): Promise<CareProblem> {

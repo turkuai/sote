@@ -79,7 +79,10 @@ class CareController extends Controller {
         $query->with(['items']);
       }
 
-      $query->with(['author:id,first_name,last_name']);
+      $query->with([
+        'author:id,first_name,last_name',
+        'items.author:id,first_name,last_name',
+      ]);
 
       $problems = $query->get();
 
@@ -170,7 +173,7 @@ class CareController extends Controller {
       ]);
 
       return ApiResponse::success(
-        $item->load('problem'),
+        $item->load(['problem', 'author:id,first_name,last_name']),
         'Care problem item added successfully',
         201
       );
@@ -259,7 +262,7 @@ class CareController extends Controller {
       $item->update($updateData);
 
       return ApiResponse::success(
-        $item->load('problem'),
+        $item->load(['problem', 'author:id,first_name,last_name']),
         'Care problem item updated successfully',
         200
       );

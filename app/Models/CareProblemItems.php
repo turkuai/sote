@@ -24,4 +24,8 @@ class CareProblemItems extends Model {
   public function problem() {
     return $this->belongsTo(CareProblem::class, 'problem_id');
   }
+
+  public function author() {
+    return $this->belongsTo(User::class, 'author_id');
+  }
 }
