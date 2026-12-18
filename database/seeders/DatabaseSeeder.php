@@ -12,7 +12,7 @@ use App\Models\CareProblemItems;
 use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder {
-  
+
   /**
    * Seed the application's database.
    */
@@ -56,11 +56,14 @@ class DatabaseSeeder extends Seeder {
 
     // Create 100 additional test users
     for ($i = 1; $i <= 100; $i++) {
+      $firstName = fake()->firstName();
+      $lastName  = fake()->lastName();
+
       User::create([
-        'name' => "Test User $i",
-        'first_name' => "Test",
-        'last_name' => "User $i",
-        'email' => "testuser$i@example.com",
+        'name' => "$firstName $lastName",
+        'first_name' => $firstName,
+        'last_name' => $lastName,
+        'email' => strtolower("{$firstName}.{$lastName}{$i}@example.com"),
         'password' => Hash::make('testuser-lemons-194'),
         'role' => Role::getPermissions('nurse'),
         'role_type' => 'nurse',
@@ -68,19 +71,125 @@ class DatabaseSeeder extends Seeder {
       ]);
     }
 
-    $firstPatient = null;
+    // List of 100 different jobs to randomly assign to patients
+    $jobs = [
+      'Lääkäri',
+      'Sairaanhoitaja',
+      'Hoiva-avustaja',
+      'Opettaja',
+      'Lastentarhanopettaja',
+      'Insinööri',
+      'Ohjelmistokehittäjä',
+      'Toimistoassistentti',
+      'Myyjä',
+      'Kassanhallitsija',
+      'Kampaaja',
+      'Parturi',
+      'Kokki',
+      'Tarjoilija',
+      'Baarimikko',
+      'Siivooja',
+      'Kiinteistönhoitaja',
+      'Rakentaja',
+      'Puuseppä',
+      'Sähköasentaja',
+      'Putkiasentaja',
+      'Autoasentaja',
+      'Kuljettaja',
+      'Rekkakuljettaja',
+      'Bussinkuljettaja',
+      'Taksi-kuljettaja',
+      'Varastomies',
+      'Logistiikko',
+      'Tilinpitäjä',
+      'Kirjanpitäjä',
+      'Toimitusjohtaja',
+      'Esimies',
+      'Projektipäällikkö',
+      'Markkinointipäällikkö',
+      'Myyntipäällikkö',
+      'Asiakaspalvelija',
+      'Puhelinmyyjä',
+      'Vastaanottoavustaja',
+      'Lääkäriaseman sihteeri',
+      'Laborantti',
+      'Fysioterapeutti',
+      'Toimintaterapeutti',
+      'Psykologi',
+      'Sosiaalityöntekijä',
+      'Lastenhoitaja',
+      'Vanhustenhoitaja',
+      'Siivooja',
+      'Puutarhuri',
+      'Maalari',
+      'Tasoittaja',
+      'Rakennusmies',
+      'Hitsari',
+      'Seppä',
+      'Koneenasentaja',
+      'Koneistaja',
+      'Tehdastyöntekijä',
+      'Koneenkäyttäjä',
+      'Laatupäällikkö',
+      'Tuotantopäällikkö',
+      'Varastoesimies',
+      'Ostaja',
+      'Hankintainsinööri',
+      'Myyntiedustaja',
+      'Asiamies',
+      'Kiinteistönvälittäjä',
+      'Isännöitsijä',
+      'Taloudenhoitaja',
+      'Kotisiivooja',
+      'Lastenohjaaja',
+      'Nuorisotyöntekijä',
+      'Ohjaaja',
+      'Valmentaja',
+      'Liikunnanohjaaja',
+      'Hieroja',
+      'Jalkahoitaja',
+      'Kosmetologi',
+      'Kauneushoitola-yrittäjä',
+      'Eläinlääkäri',
+      'Eläinhoitaja',
+      'Eläintenhoitaja',
+      'Parturi-kampaaja',
+      'Sisustaja',
+      'Verhoilija',
+      'Kenkäsuutari',
+      'Kultaseppä',
+      'Kelloseppä',
+      'Taiteilija',
+      'Muusikko',
+      'Kirjailija',
+      'Toimittaja',
+      'Kuvaaja',
+      'Leikkaaja',
+      'Äänittäjä',
+      'Tuottaja',
+      'Ohjaaja',
+      'Näyttelijä',
+      'Tanssija',
+      'Koreografi',
+      'Valaistussuunnittelija',
+      'Äänisuunnittelija'
+    ];
 
-    // Create 100 test patients
+    // Create 100 test patients with random names, phone, address, and job
+    $firstPatient = null;
     for ($i = 1; $i <= 100; $i++) {
+      $firstName = fake()->firstName();
+      $lastName  = fake()->lastName();
+
       $patient = Patient::create([
-        'first_name' => "Test",
-        'last_name' => "Patient $i",
+        'first_name' => $firstName,
+        'last_name' => $lastName,
         'social_id' => "$i",
+        'phone' => fake()->phoneNumber(),
+        'address' => fake()->address(),
+        'job' => fake()->randomElement($jobs),
         'arrival_date' => now(),
         'remarks' => "test",
-        'address' => "Eerikinkatu",
-        'phone' => '+358 12345678',
-        'job' => 'Cashier'
       ]);
 
       if ($firstPatient == null) {
